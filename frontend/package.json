@@ -1,0 +1,11 @@
+{
+    "name" : "tattviq",
+    "version" : "1.0.0",
+    "description": "TATTVIQ machine monitoring dashboard with ESP32 hardware link",
+    "main" : "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "fake" : "node fake-hardware.js"
+    },
+    "engines": {"node": ">=18"}
+}
