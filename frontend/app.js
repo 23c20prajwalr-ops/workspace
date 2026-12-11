@@ -814,17 +814,17 @@ TQ.events.forEach((e) => { if (on.has(e.type)) (byDay[dayKey(e.t)] ||= []).push(
 
 const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
 const offset = (first.getDay() + 6) % 7;           // Monday first
-// const start = new Date(cur.getFullYear(), cur.getMonth(), 1 - offset);
-// const todayK = dayKey(Date.now());
-// let html = "";
-// for (let i = 0; i < 42; i++) {
-// const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-// const k = dayKey(d), evs = byDay[k] || [];
-// const types = [...new Set(evs.map((e) => e.type))];
-// html += `<button class="day${d.getMonth() !== cur.getMonth() ? " out" : ""}${k === todayK ? " today" : ""}${k === sel ? " sel" : ""}" data-k="${k}">
-// <span class="n">${d.getDate()}</span>
-// <span class="dots">${types.map((t) => `<i style="--dc:${EV_TYPES[t].color}"></i>`).join("")}${evs.length ? `<span>${evs.length}</span>` : ""}</span></button>`;
-// }
+const start = new Date(cur.getFullYear(), cur.getMonth(), 1 - offset);
+const todayK = dayKey(Date.now());
+let html = "";
+for (let i = 0; i < 42; i++) {
+const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+const k = dayKey(d), evs = byDay[k] || [];
+const types = [...new Set(evs.map((e) => e.type))];
+html += `<button class="day${d.getMonth() !== cur.getMonth() ? " out" : ""}${k === todayK ? " today" : ""}${k === sel ? " sel" : ""}" data-k="${k}">
+<span class="n">${d.getDate()}</span>
+<span class="dots">${types.map((t) => `<i style="--dc:${EV_TYPES[t].color}"></i>`).join("")}${evs.length ? `<span>${evs.length}</span>` : ""}</span></button>`;
+}
 $("#days").innerHTML = html;
 }
 $("#days").onclick = (e) => {
