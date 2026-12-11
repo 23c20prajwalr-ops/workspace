@@ -2,7 +2,7 @@
 
 const args = process.argv.slice(2);
 const urlIdx = args.indexOf("--url");
-const BASE = urlIdx >= 0 ? args.splice(urlIdx , 2 )[1] : "https://localhost:3000";
+const BASE = urlIdx >= 0 ? args.splice(urlIdx , 2 )[1] : "http://localhost:3000";
 const ids = args.length ? args : ["m1" , "m2" , "m3" , "m4"];
 
 const range = {
